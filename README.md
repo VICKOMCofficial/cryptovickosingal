@@ -1,0 +1,2 @@
+# cryptovickosingal
+Singal crypto 
