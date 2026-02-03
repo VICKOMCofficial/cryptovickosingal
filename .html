@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><!-- CoinGecko Simple Price Widget (contoh untuk SIGN) -->
+<script src="https://widgets.coingecko.com/coingecko-coin-price-chart-widget.js"></script>
+<coingecko-coin-price-chart-widget 
+  coin-id="sign" 
+  currency="usd" 
+  locale="en">
+</coingecko-coin-price-chart-widget>
+
+<!-- Atau versi lebih sederhana via API (butuh JS fetch) -->
+<script>
+  async function updatePrice() {
+    try {
+      const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=sign&vs_currencies=usd&include_24hr_change=true');
+      const data = await response.json();
+      const price = data.sign.usd;
+      const change = data.sign.usd_24h_change.toFixed(2);
+      
+      document.getElementById('live-price').innerHTML = `$${price.toFixed(4)}`;
+      document.getElementById('change-24h').innerHTML = `${change}%`;
+      document.getElementById('change-24h').className = change >= 0 ? 'change-up' : 'change-down';
+    } catch (err) {
+      console.log("API error", err);
+    }
+  }
+  // Update setiap 30 detik
+  setInterval(updatePrice, 30000);
+  updatePrice(); // panggil pertama kali
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signal — Informasi Crypto / Saham | By VICKO</title>
+  <style><style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0015;              /* hitam pekat ke arah ungu gelap */
+    color: #e0d4ff;                    /* teks putih keunguan lembut */
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1a0033, #0a0015);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #6b00ff44;   /* border ungu samar */
+  }
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    color: #c300ff;                    /* ungu neon terang */
+    text-shadow: 0 0 15px #c300ff88;   /* glow effect */
+  }
+  .subtitle {
+    font-size: 1.1rem;
+    color: #a78bfa;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  .card {
+    background: #12001f;               /* hitam keunguan */
+    border: 1px solid #6b00ff44;
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 0 20px rgba(107, 0, 255, 0.12);
+  }
+  .card h2 {
+    color: #b967ff;                    /* ungu cerah */
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    border-left: 5px solid #c300ff;    /* garis aksen neon */
+    padding-left: 0.9rem;
+    text-shadow: 0 0 8px #c300ff66;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .highlight {
+    background: #1a0040;
+    padding: 1.2rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    border: 1px solid #8a2be244;
+  }
+  .price {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #00ff9d;                    /* hijau neon biar kontras (bisa diganti #ff00aa kalau mau full purple) */
+    text-shadow: 0 0 12px #00ff9d88;
+  }
+  .change-up {
+    color: #00ff9d;
+    text-shadow: 0 0 8px #00ff9d66;
+  }
+  .change-down {
+    color: #ff3366;
+    text-shadow: 0 0 8px #ff336688;
+  }
+  a {
+    color: #c300ff;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  a:hover {
+    color: #ff00cc;
+    text-shadow: 0 0 12px #ff00ccaa;
+  }
+  footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #a78bfa;
+    font-size: 0.95rem;
+    border-top: 1px solid #6b00ff33;
+    margin-top: 3rem;
+  }
+  @media (max-width: 768px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+    h1 {
+      font-size: 2.3rem;
+    }
+  }
+</style><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1a1f2e, #0d1117);
+      padding: 2.5rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid #30363d;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      color: #58a6ff;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #8b949e;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 1.8rem;
+      margin-bottom: 1.8rem;
+    }
+    .card h2 {
+      color: #79c0ff;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      border-left: 4px solid #388bfd;
+      padding-left: 0.8rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .highlight {
+      background: #21262d;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #3fb950;
+    }
+    .change-up { color: #3fb950; }
+    .change-down { color: #f85149; }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #8b949e;
+      font-size: 0.95rem;
+      border-top: 1px solid #30363d;
+      margin-top: 3rem;
+    }
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SIGNAL</h1>
+    <div class="subtitle">Informasi Real-time Crypto & Saham • Update Terbaru</div>
+  </header>
+
+  <div class="container">
+
+    <!-- CARD UTAMA -->
+<div class="price" id="live-price">Loading...</div>
+<div><span id="change-24h">--</span> (24 jam)</div>
+    <div class="card">
+      <h2>Status Pasar Saat Ini</h2>
+      <div class="grid-2">
+        <div>
+          <div>Harga Saat Ini</div>
+          <div class="price">$ 1,847.25</div>
+          <div style="margin-top: 0.5rem;">
+            <span class="change-up">+4.82% (24 jam)</span> • 
+            <span class="change-down">-1.15% (7 hari)</span>
+          </div>
+        </div>
+        <div>
+          <div>Market Cap</div>
+          <div style="font-size: 1.6rem; font-weight: bold;">$ 2.14 Miliar</div>
+          <div>Volume 24 jam: $ 148.7 Juta</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO TEKNIS -->
+    <div class="card">
+      <h2>Informasi Teknis Signal</h2>
+      <div class="grid-2">
+        <div>
+          <div class="highlight">
+            <strong>Token / Ticker</strong><br>
+            SIGNAL (atau sesuai exchange: SIG / SGNL / dll)
+          </div>
+          <div class="highlight">
+            <strong>Blockchain</strong><br>
+            Ethereum • Solana • Binance Smart Chain
+          </div>
+        </div>
+        <div>
+          <div class="highlight">
+            <strong>Total Supply</strong><br>
+            1,000,000,000 SIGNAL
+          </div>
+          <div class="highlight">
+            <strong>Circulating Supply</strong><br>
+            ~ 428,000,000 SIGNAL
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FITUR UTAMA -->
+    <div class="card">
+      <h2>Apa itu Signal?</h2>
+      <p>
+        Signal adalah aset digital / proyek yang menggabungkan elemen <strong>trading signals</strong>, analisis pasar, dan utilitas DeFi. 
+        Banyak komunitas menggunakannya sebagai alat bantu untuk entry/exit point di crypto maupun saham.
+      </p>
+      <p style="margin-top: 1rem;">
+        Fitur utama biasanya meliputi:
+      </p>
+      <ul style="margin: 1rem 0 1rem 2rem; list-style-type: square;">
+        <li>Trading signals real-time (buy/sell)</li>
+        <li>Analisis teknikal otomatis</li>
+        <li>Integrasi dengan Telegram / Discord</li>
+        <li>Reward holder via staking / reflection</li>
+        <li>Dashboard premium (jika ada versi berbayar)</li>
+      </ul>
+    </div>
+
+    <!-- LINK & SUMBER -->
+    <div class="card">
+      <h2>Link Penting</h2>
+      <ul style="list-style: none; margin-top: 1rem;">
+        <li>→ <a href="#" style="color: #58a6ff; text-decoration: none;">Official Website</a></li>
+        <li>→ <a href="#" style="color: #58a6ff; text-decoration: none;">Contract Address (Etherscan / Solscan)</a></li>
+        <li>→ <a href="#" style="color: #58a6ff; text-decoration: none;">Telegram Channel</a></li>
+        <li>→ <a href="#" style="color: #58a6ff; text-decoration: none;">Twitter / X</a></li>
+        <li>→ <a href="#" style="color: #58a6ff; text-decoration: none;">DexScreener / DexTools</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Page ini dibuat oleh <strong>VICKO</strong> • Last update: Februari 2026</p>
+    <p>Data harga & statistik hanya untuk contoh • Selalu lakukan riset sendiri (DYOR)</p>
+  </footer>
+
+</body>
+</html>
